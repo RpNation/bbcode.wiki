@@ -1,7 +1,5 @@
-# Code Conventions
-
-## Formatting JS
+# Formatting JS
 
 Please install the recommended prettier formatter.
 
-## Styling SCSS
+# Styling SCSS
