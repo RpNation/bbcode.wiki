@@ -1,47 +1,31 @@
----
-layout: default
-title: Variables & Logic
-nav_order: 1
-parent: BBScript 2
-grand_parent: BBScript
-permalink: /bbscript/bbscript2/variables
----
 # Variables & Logic
-{: .no_toc }
-
-<details markdown=block>
-  <summary>
-    Table of contents
-  </summary>
-  {: .text-delta }
-- TOC
-{:toc}
-</details>
-
----
 
 Variables can be created and assigned in BBScript, with their scope being limited to the post the script is defined in. Variables are expected to only contain alphabets (`a-z` or `A-Z`) or underscore (`_`) in their name, and are case-sensitive. BBScript has no dynamic variable naming, and expect all variables to be a literal without any starting/ending quotes. This means `foo` is the variable `foo`.
 
 BBScript 2 has a unique resolution for undeclared variables, where if a literal being referenced is not an existing variable, it will be treated as string. For example, if `foo` is not yet defined, it will be treated as the string `"foo"`.
 
 To create a variable, `=` operator is used. In the following snippet, the variable `foo` is assigned the value `"bar"`.
+
 ```bbscript
 (= foo "bar")
 (print foo)
 ```
+
 At `print`, it will log the string `"bar"` into the console.
 
 ---
 
 ## `=` Set
+
 Sets a value to the variable name.
+
 ```bbscript
 (= varName value)
 ```
 
 varName
 : The name of the variable to set the value to or create. This should be single string or literal conforming to the restrictions of only alphabets or underscores (`a-zA-Z_`).
-: This *can* be a string or resolve to a string, but it is better for clarity to make this a literal.
+: This _can_ be a string or resolve to a string, but it is better for clarity to make this a literal.
 
 value
 : The value to be assigned to the variable. This can be anything.
@@ -49,7 +33,9 @@ value
 ---
 
 ## `print`
+
 Prints the value of the arguments in the console. The console can be accessed by right clicking on the page, and clicking on the `console` tab.
+
 ```bbscript
 (print arg ...)
 ```
@@ -60,7 +46,9 @@ arguments <detail>unlimited</detail>
 ---
 
 ## `++` Increment
+
 Increment the value of a variable by 1. Operation is done inplace.
+
 ```bbscript
 (++ varName)
 ```
@@ -71,7 +59,9 @@ varName
 ---
 
 ## `--` Decrement
+
 Decrement the value of a variable by 1. Operation is done inplace.
+
 ```bbscript
 (-- varName)
 ```
@@ -82,13 +72,15 @@ varName
 ---
 
 ## `if`
+
 Performs a conditional check and executes the then or else block.
+
 ```bbscript
 (if (conditional) (then) (else))
 ```
 
 conditional
-: The conditional block to be tested. *Should* resolve to a boolean, but will use Javascript truthy-falsy values.
+: The conditional block to be tested. _Should_ resolve to a boolean, but will use Javascript truthy-falsy values.
 
 (then)
 : Sub-block to execute if conditional is true.
@@ -102,7 +94,9 @@ Return
 ---
 
 ## `==` Equal
+
 Returns true or false if the first argument is loosely equal to the second argument.
+
 ```bbscript
 (== val1 val2)
 ```
@@ -116,7 +110,9 @@ Return
 ---
 
 ## `!=` Not Equal
+
 Returns true or false if the first argument is not loosely equal to the second argument.
+
 ```bbscript
 (!= val1 val2)
 ```
@@ -130,13 +126,15 @@ Return
 ---
 
 ## `and`
+
 Returns true if all arguments evaluate to true, false otherwise. Performs quick fallout if any argument resolves to false and prevents following arguments from being evaluated.
+
 ```bbscript
 (and arg1 arg2 ...)
 ```
 
 arguments <detail>unlimited</detail>
-: Arguments that should be true or false. *Should* resolve to a boolean, but Javascript truthy-falsy is also valid.
+: Arguments that should be true or false. _Should_ resolve to a boolean, but Javascript truthy-falsy is also valid.
 
 Return
 : Returns true if all arguments resolve to true. False otherwise.
@@ -144,12 +142,15 @@ Return
 ---
 
 ## `or`
+
 Returns true if any argument evaluates to true, false otherwise. Performs quick fallout if any argument resolves to true, and prevents following arguments from being evaluated.
+
 ```bbscript
 (or arg1 arg2 ...)
 ```
+
 arguments <detail>unlimited</detail>
-: Arguments that should be true or false. *Should* resolve to a boolean, but Javascript truthy-falsy is also valid.
+: Arguments that should be true or false. _Should_ resolve to a boolean, but Javascript truthy-falsy is also valid.
 
 Return
 : Returns true if any argument resolves to true. False otherwise.
@@ -157,7 +158,9 @@ Return
 ---
 
 ## `>` Greater Than
+
 Returns true or false if the first argument is loosely greater than to the second argument.
+
 ```bbscript
 (> val1 val2)
 ```
@@ -171,7 +174,9 @@ Return
 ---
 
 ## `>=` Greater Than or Equal to
+
 Returns true or false if the first argument is loosely greater than or equal to the second argument.
+
 ```bbscript
 (>= val1 val2)
 ```
@@ -185,7 +190,9 @@ Return
 ---
 
 ## `<` Less Than
+
 Returns true or false if the first argument is loosely less than to the second argument.
+
 ```bbscript
 (< val1 val2)
 ```
@@ -199,7 +206,9 @@ Return
 ---
 
 ## `<=` Less Than or Equal to
+
 Returns true or false if the first argument is loosely less than or equal to the second argument.
+
 ```bbscript
 (<= val1 val2)
 ```
@@ -213,7 +222,9 @@ Return
 ---
 
 ## `stop`
+
 Ends the execution of the script.
+
 ```bbscript
 (stop)
 ```
@@ -221,7 +232,9 @@ Ends the execution of the script.
 ---
 
 ## `setTimeout`
+
 Delays the execution of a provided script by a given amount of seconds. Does not block the rest of the script from executing.
+
 ```bbscript
 (setTimeout duration (function))
 ```
@@ -238,7 +251,9 @@ Returns
 ---
 
 ## `clearTimeout`
+
 Prematurely end the timer of a `setTimeout` function and prevent execution of associated script.
+
 ```bbscript
 (clearTimeout id)
 ```
@@ -247,6 +262,7 @@ id
 : The handle id value that the `setTimeout` returned.
 
 **Example**: The following script sets a timeout of 1 second. At the end of 1 second, it will print `"hello world"`. However, there is a `clearTimeout` of the handle that immediately stops the timer and prevents the print.
+
 ```bbscript
 (= handle (setTimeout 1 (print "hello world")))
 (clearTimeout handle)
@@ -255,7 +271,9 @@ id
 ---
 
 ## `setInterval`
+
 Continuously the execution of a provided script every given amount of seconds. Does not block the rest of the script from executing.
+
 ```bbscript
 (setInterval duration (function))
 ```
@@ -272,7 +290,9 @@ Returns
 ---
 
 ## `clearInterval`
+
 Stops the cycle of the `setInterval` function and prevent any further execution of associated script.
+
 ```bbscript
 (clearInterval id)
 ```
@@ -281,6 +301,7 @@ id
 : The handle id value that the `setInterval` returned.
 
 **Example**: The following script sets a interval of 1 second. Every 1 second, it will print `"hello world"`. However, there is a `clearInterval` of the handle that immediately stops the cycle and prevents the print.
+
 ```bbscript
 (= handle (setInterval 1 (print "hello world")))
 (clearInterval handle)
@@ -289,7 +310,9 @@ id
 ---
 
 ## `time`
+
 Returns the current time in milliseconds.
+
 ```bbscript
 (time)
 ```
@@ -300,7 +323,9 @@ Return
 ---
 
 ## `group`
+
 Combines multiple script functions as a single function block. This is often used in [`if`](#if), [`setTimeout`](#setTimeout), [`setInterval`](#setInterval), and [each]().
+
 ```bbscript
 (group (script1) (script2))
 ```
@@ -312,6 +337,7 @@ Returns
 : Returns the value of the last script if applicable
 
 **Example**: Is often used to chain commands together in if statements. In the following example, if `1` equals `1`, it will print `"hello"` and `"test"`
+
 ```bbscript
 (if (== 1 1) (group
         (print "hello")
@@ -319,12 +345,15 @@ Returns
     )
 )
 ```
+
 As BBScript 2 ignores whitespace, it is better for clarity to separate group scripts into individual lines.
 
 ---
 
 ## `each`
+
 Performs a given function on each element of an array. This acts like a `for-of` loop in Javascript.
+
 ```bbscript
 (each array (function) token)
 ```
@@ -337,9 +366,10 @@ array
 
 token <detail>optional</detail>
 : The token to use to reference the element. Must resolve to a string.
-: *Default* - by default, uses `_`
+: _Default_ - by default, uses `_`
 
 **Example**:
+
 ```bbscript
 (= sum 0)
 (each [1 2 3] (group
@@ -348,7 +378,9 @@ token <detail>optional</detail>
               ))
 (print sum)
 ```
+
 Will print:
+
 ```
 1
 2

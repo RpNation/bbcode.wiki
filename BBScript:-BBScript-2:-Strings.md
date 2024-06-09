@@ -1,29 +1,11 @@
----
-layout: default
-title: Strings
-parent: BBScript 2
-grand_parent: BBScript
-permalink: /bbscript/bbscript2/strings
----
 # Strings
-{: .no_toc }
-
-<details markdown=block>
-  <summary>
-    Table of contents
-  </summary>
-  {: .text-delta }
-- TOC
-{:toc}
-</details>
-
----
 
 Strings are the common value type in BBScript. These are the functions that allow for string manipulation.
 
 Due to BBScript 2's unique literal resolution, if a literal is provided without quotes and a variable does not exist with that name, the literal will resolve to a string value.
 
 The below would log in the console `"hello"` as a string.
+
 ```bbscript
 (print hello)
 ```
@@ -33,7 +15,9 @@ Due to this quirk, it is recommended that if users wish to use a string literal,
 ---
 
 ## `+` Add
+
 Adds or concatenates a string. As this uses Javascript's loose type coercion, it can either add two numbers, put two strings together, or convert a number to a string and put it together or vice versa. Takes an unlimited number of parameters.
+
 ```bbscript
 (+ varArg1 varArg2 ...)
 ```
@@ -50,7 +34,9 @@ See also [Math `+` Add](/bbscript/bbscript2/math#-add)
 ---
 
 ## `contain`
+
 Returns if a string contains a given substring.
+
 ```bbscript
 (contain string substring)
 ```
@@ -67,7 +53,9 @@ Return
 ---
 
 ## `count`
+
 Returns the length of the string.
+
 ```bbscript
 (count string)
 ```
@@ -81,7 +69,9 @@ Return
 ---
 
 ## `split`
+
 Splits a string into an array of strings. If provided a separator, will split the string using all that match that separator.
+
 ```bbscript
 (split string separator)
 ```
@@ -91,7 +81,7 @@ string
 
 separator <detail>optional</detail>
 : If provided, will split the string using the provided separator value. Must resolve to a string.
-: *Default* - By default, is an empty string. This will split the string into an array of individual characters
+: _Default_ - By default, is an empty string. This will split the string into an array of individual characters
 
 Return
 : Returns an array of strings. Will not include the separator.
@@ -99,7 +89,9 @@ Return
 ---
 
 ## `slice`
+
 Returns a substring of the given string, defined at given indices. Follows the same rules as Javascript string [slice()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/slice).
+
 ```bbscript
 (slice string start end)
 ```
@@ -119,7 +111,9 @@ Return
 ---
 
 ## `lower`
+
 Returns the given string in all lowercase.
+
 ```bbscript
 (lower string)
 ```
@@ -133,7 +127,9 @@ Return
 ---
 
 ## `upper`
+
 Returns the given string in all uppercase
+
 ```bbscript
 (upper string)
 ```
@@ -147,7 +143,9 @@ Return
 ---
 
 ## `trim`
+
 Trims the given string by remove whitespace at the beginning and end of the string.
+
 ```bbscript
 (trim string)
 ```
@@ -161,7 +159,9 @@ Return
 ---
 
 ## `replace`
+
 Replaces all substrings matching the needle inside of the given string with a provided replacement.
+
 ```bbscript
 (replace string needle replacement)
 ```

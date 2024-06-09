@@ -1,23 +1,4 @@
----
-layout: default
-title: Arrays
-parent: BBScript 2
-grand_parent: BBScript
-permalink: /bbscript/bbscript2/arrays
----
 # Arrays
-{: .no_toc }
-
-<details markdown=block>
-  <summary>
-    Table of contents
-  </summary>
-  {: .text-delta }
-- TOC
-{:toc}
-</details>
-
----
 
 Arrays is a common value type for processing multiple items in a list. Arrays in BBScript 2 can be created via a series of elements separated by whitespace and surrounded by square brackets.
 
@@ -26,6 +7,7 @@ Arrays is a common value type for processing multiple items in a list. Arrays in
 
 (= list [foo bar])
 ```
+
 They can be of any length and can contain any type inside. They can contain any number of item inside. Arrays can also be nested inside of other arrays.
 
 If a function is passed into the array, BBScript will attempt to process the function during the creation of the array. Arrays are zero indexed.
@@ -33,7 +15,9 @@ If a function is passed into the array, BBScript will attempt to process the fun
 ---
 
 ## `count`
+
 Returns the number of items inside the array.
+
 ```bbscript
 (count array)
 ```
@@ -47,7 +31,9 @@ Return
 ---
 
 ## `index`
+
 Returns the element at the given index of the array. If provided a value, will replace the element at the given index with the value instead and return it.
+
 ```bbscript
 (index array index value)
 ```
@@ -68,7 +54,9 @@ Return
 ---
 
 ## `contain`
+
 Returns true or false based on if the array contains the value given.
+
 ```bbscript
 (contain array needle)
 ```
@@ -85,7 +73,9 @@ Return
 ---
 
 ## `find`
+
 Returns the index of the first element matching the given needle in the array.
+
 ```bbscript
 (find array needle)
 ```
@@ -102,7 +92,9 @@ Return
 ---
 
 ## `append`
+
 Adds the given value to the end of the array.
+
 ```bbscript
 (append array value)
 ```
@@ -119,7 +111,9 @@ Return
 ---
 
 ## `insert`
+
 Inserts a new value into the array at the given index.
+
 ```bbscript
 (insert array index value)
 ```
@@ -136,7 +130,9 @@ value
 ---
 
 ## `pop`
+
 Removes the last element in the array and returns its value.
+
 ```bbscript
 (pop array)
 ```
@@ -150,7 +146,9 @@ Return
 ---
 
 ## `remove`
+
 Removes the element at the index given from the array and returns its value.
+
 ```bbscript
 (remove array index)
 ```
@@ -167,7 +165,9 @@ Return
 ---
 
 ## `slice`
+
 Performs a slice of the array and returns the subset of the array at the given start and end index.
+
 ```bbscript
 (slice array start end)
 ```
@@ -185,6 +185,7 @@ Return
 : Returns a subset array containing elements between the start and end index given.
 
 **Example**: The following code will return `[b c d]`.
+
 ```bbscript
 (slice [a b c d e] 1 4)
 ```
@@ -192,7 +193,9 @@ Return
 ---
 
 ## `join`
+
 Combines an array of strings together to make one single string.
+
 ```bbscript
 (join array separator)
 ```
@@ -202,17 +205,20 @@ array
 
 separator <detail>optional</detail>
 : If provided, will insert the separator between each element at join.
-: *Default* - empty string `""`
+: _Default_ - empty string `""`
 
 **Example**:
+
 ```bbscript
 (join [a b c d])
 ```
+
 Returns `"abcd"`
 
 ```bbscript
 (join [a b c d] "!")
 ```
+
 Returns `"a!b!c!d"`
 
 See also [BBScript 2 Strings](/bbscript/bbscript2/strings)
@@ -220,7 +226,9 @@ See also [BBScript 2 Strings](/bbscript/bbscript2/strings)
 ---
 
 ## `each`
+
 Performs a given function on each element of an array. This acts like a `for-of` loop in Javascript.
+
 ```bbscript
 (each array (function) token)
 ```
@@ -233,9 +241,10 @@ array
 
 token <detail>optional</detail>
 : The token to use to reference the element. Must resolve to a string.
-: *Default* - by default, uses `_`
+: _Default_ - by default, uses `_`
 
 **Example**:
+
 ```bbscript
 (= sum 0)
 (each [1 2 3] (group
@@ -244,7 +253,9 @@ token <detail>optional</detail>
               ))
 (print sum)
 ```
+
 Will print:
+
 ```
 1
 2
@@ -257,7 +268,9 @@ See also [`group`](bbscript/bbscript2/variables#-group)
 ---
 
 ## `reverse`
+
 Reverses the element order of the array.
+
 ```bbscript
 (reverse array)
 ```
@@ -271,7 +284,9 @@ Return
 ---
 
 ## `shuffle`
+
 Shuffles the order of the elements in the array.
+
 ```bbscript
 (shuffle array)
 ```
