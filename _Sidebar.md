@@ -2,6 +2,8 @@
   * [BBCode Tags](./BBCode-Tags)
   * [BBScript](./BBScript)
     * [BBScript 1](./BBScript%3A-BBScript-1)
+      * [DOM Manipulation](./BBScript%3A-BBScript-1%3A-DOM-Manipulation)
+      * [Variables & Logic](./BBScript%3A-BBScript-1%3A-Variables-&-Logic)
     * [BBScript 2](./BBScript%3A-BBScript-2)
       * [Arrays](./BBScript%3A-BBScript-2%3A-Arrays)
       * [DOM Manipulation](./BBScript%3A-BBScript-2%3A-DOM-Manipulation)
