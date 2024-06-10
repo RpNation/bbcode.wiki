@@ -215,37 +215,6 @@ target <detail>optional</detail>
 
 ---
 
-## `getVal`
-
-Get the value of the target.
-
-```bbscript
-(getVal target)
-```
-
-target <detail>optional</detail>
-: If provided, will get the value of the first element matching the selector. Must be a string or resolve to a string.
-: _Default_ - If not provided, will target the element that triggered the script action.
-
----
-
-## `setVal`
-
-Sets the plain text content of the target to the provided text.
-
-```bbscript
-(setVal value target)
-```
-
-value
-: The value to set the target to. Must be a string or resolve to a string.
-
-target <detail>optional</detail>
-: If provided, will set the value of the all elements matching the selector. Must be a string or resolve to a string.
-: _Default_ - If not provided, will target the element that triggered the script action.
-
----
-
 ## `addDiv`
 
 Appends a div inside the target and adds the supplied class names to it.

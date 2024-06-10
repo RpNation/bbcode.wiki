@@ -177,3 +177,18 @@ replacement
 
 Return
 : Returns a string where all instances of the needle has been replaced by the given replacement.
+
+---
+
+## String Interpolation
+
+String interpolation can be done by use `${}`.
+
+```bbscript
+(= foo "hello world")
+(print "Msg: ${foo}")
+```
+
+Will print `"Msg: hello world"`.
+
+If the variable does not exist, then string interpolation will not replace the template and will just be treated as a normal string.
