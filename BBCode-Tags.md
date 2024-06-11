@@ -1,5 +1,34 @@
 List of BBCode tags and valid syntax spec, listed in alphabetical order.
 
+<details>
+<summary>
+Table of Contents
+</summary>
+
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+
+- [Accordion `[accordion]{slide}` `[accordion][slide]`](#accordion-accordionslide-accordionslide)
+- [Alignment](#alignment)
+- [Anchor](#anchor)
+- [Animation & Keyframe `[animation][keyframe]`](#animation--keyframe-animationkeyframe)
+- [Background](#background)
+- [Block](#block)
+- [Blockquote](#blockquote)
+- [Border](#border)
+- [Centerblock](#centerblock)
+- [Check](#check)
+- [Class `[class]`](#class-class)
+- [Code](#code)
+- [Color](#color)
+- [Comment](#comment)
+- [Div `[div]`](#div-div)
+- [Headers & Sub-Headers `[h]` `[sh]`](#headers--sub-headers-h-sh)
+- [Script `[script]`](#script-script)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+</details>
+
 # Accordion `[accordion]{slide}` `[accordion][slide]`
 
 Provides collapsable accordions with customizable text.
@@ -54,6 +83,8 @@ Single option with `|` splits are provided for legacy code. Only works with `{sl
 
 # Anchor
 
+# Animation & Keyframe `[animation][keyframe]`
+
 # Background
 
 # Block
@@ -66,11 +97,68 @@ Single option with `|` splits are provided for legacy code. Only works with `{sl
 
 # Check
 
+# Class `[class]`
+
+Adds user defined CSS Classes to the post, to be used in tandem with [Div `[div]`](#div-div).
+
+```bbcode
+[class=name]content[/class]
+[class name="className" state="psuedo-class" minWidth="" maxWidth=""]content[/class]
+[class name="className" selector="selector"]content[/class]
+```
+
+**Options**
+
+- `name` - The name of the CSS class. Must abide by standard CSS class name rules.
+- `state` - This optionally applies one of a limited set of [psuedo-classes](https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-classes). The list of valid psuedo-classes are:
+  - `state="hover"` - Adds the CSS psuedo-class [:hover](https://developer.mozilla.org/en-US/docs/Web/CSS/:hover)
+  - `state="focus"` - Adds the CSS pseudo-class [:focus](https://developer.mozilla.org/en-US/docs/Web/CSS/:focus)
+  - `state="active"` - Adds the CSS pseudo-class [:active](https://developer.mozilla.org/en-US/docs/Web/CSS/:active)
+  - `state="focus-within"` - Adds the CSS pseudo-class [:focus-within](https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-within)
+  - `state="focus-visible"` - Adds the CSS pseudo-class [:focus-visible](https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible)
+- `minWidth` - Adds a CSS media query [`@media (min-width:)`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/width)
+- `maxWidth` - Adds a CSS media query [`@media (max-width:)`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/width)
+- `selector` - Adds a custom selector to the end of the class name. For example `selector="::after"` will add `::after` to the class rule.
+
+**Conversion to CSS**
+This bbcode is a direct translation into a CSS class rule.
+
+**Using with divs**
+// TODO: Add description
+
+**Using with CSS Animations**
+Users are able to add CSS animations to the class. In the CSS rule for the `animation-name` or `animation`, The name of the animation must be prefixed with `{post_id}`. See [Animation & Keyframe `[animation][keyframe]`](#animation--keyframe-animationkeyframe) for more info.
+
+See also:
+
+- [Div `[div]`](#div-div)
+- [Animation & Keyframe `[animation][keyframe]`](#animation--keyframe-animationkeyframe)
+- [Script `[script]`](#script-script)
+
 # Code
 
 # Color
 
 # Comment
+
+# Div `[div]`
+
+Provides an equivalent to the html `<div>` that users can style with either custom inline CSS styles or with custom CSS classes.
+
+```bbcode
+[div="style"]content[/div]
+[div class="class names" style="style"]content[/div]
+```
+
+**Options**
+
+- `style` - The inline CSS to apply to the div. Is the default for single option.
+- `class` - Adds custom user defined class to the div. See [Class `[class]`](#class-class) for more information. Similar to standard HTML, multiple classes can be applied to the div via a whitespace separated list.
+
+See also:
+
+- [Class `[class]`](#class-class)
+- [Script `[script]`](#script-script)
 
 # Headers & Sub-Headers `[h]` `[sh]`
 
@@ -87,6 +175,8 @@ Provides header and sub headers (mapped to h1 and h2 respectively). This is prim
 [h5]header level 5[/h5]
 [h6]header level 6[/h6]
 ```
+
+# Script `[script]`
 
 - [x] Highlights
 - [x] Justified Text
@@ -105,7 +195,7 @@ Provides header and sub headers (mapped to h1 and h2 respectively). This is prim
 - [x] NOBR/No Line Break
 - [x] Inline Spoiler
 
-# Layout & Design
+Layout & Design
 
 - [x] Dividers
 - [x] Image Float
@@ -122,14 +212,14 @@ Provides header and sub headers (mapped to h1 and h2 respectively). This is prim
 - [x] Anchors
 - [ ] Rows & Columns
 
-## Media & Embeds
+Media & Embeds
 
 - [ ] Google Docs(PDF)
 - [x] Height Restrict
 - [x] Image
 - [x] ~~Challonge - Add as an iframe supported site in settings instead.~~
 
-# Aesthetics
+Aesthetics
 
 - [x] Print
 - [x] Text Message
