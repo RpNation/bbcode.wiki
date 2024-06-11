@@ -21,9 +21,10 @@ Table of Contents
 - [Class `[class]`](#class-class)
 - [Code](#code)
 - [Color](#color)
-- [Comment](#comment)
+- [Comment `[comment]`](#comment-comment)
 - [Div `[div]`](#div-div)
 - [Headers & Sub-Headers `[h]` `[sh]`](#headers--sub-headers-h-sh)
+- [Line Break & No Line Break `[br]` `[nobr]`](#line-break--no-line-break-br-nobr)
 - [Script `[script]`](#script-script)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
@@ -120,13 +121,54 @@ Adds user defined CSS Classes to the post, to be used in tandem with [Div `[div]
 - `maxWidth` - Adds a CSS media query [`@media (max-width:)`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/width)
 - `selector` - Adds a custom selector to the end of the class name. For example `selector="::after"` will add `::after` to the class rule.
 
-**Conversion to CSS**
-This bbcode is a direct translation into a CSS class rule.
+**Conversion to CSS / Using with divs**
 
-**Using with divs**
-// TODO: Add description
+This bbcode is a direct translation into a CSS class rule and is intended to be used alongside [Div `[div]`](#div-div). As such, the following bbcode will translate simply over.
+
+```bbcode
+[class=foobar]
+  background-color: skyblue;
+  color: gold;
+  // CSS properties
+[/class]
+
+[class name=foobar minWidth="900px" maxWidth="1400px"]
+  // CSS properties
+[/class]
+
+[class name=foobar state=hover]
+  // CSS properties
+[/class]
+
+[div class="foobar"]
+  content
+[/div]
+```
+
+```html
+<style>
+  .foobar {
+    background-color: skyblue;
+    color: gold;
+    // CSS properties
+  }
+
+  @media (min-width: 900px) and (max-width: 1400px) {
+    .foobar {
+      // CSS properties
+    }
+  }
+
+  .foobar:hover {
+    // CSS properties
+  }
+</style>
+
+<div class="foobar">content</div>
+```
 
 **Using with CSS Animations**
+
 Users are able to add CSS animations to the class. In the CSS rule for the `animation-name` or `animation`, The name of the animation must be prefixed with `{post_id}`. See [Animation & Keyframe `[animation][keyframe]`](#animation--keyframe-animationkeyframe) for more info.
 
 See also:
@@ -139,7 +181,13 @@ See also:
 
 # Color
 
-# Comment
+# Comment `[comment]`
+
+Adds a hidden comment not visible to users.
+
+```bbcode
+[comment]i am a hidden comment[/comment]
+```
 
 # Div `[div]`
 
@@ -154,6 +202,18 @@ Provides an equivalent to the html `<div>` that users can style with either cust
 
 - `style` - The inline CSS to apply to the div. Is the default for single option.
 - `class` - Adds custom user defined class to the div. See [Class `[class]`](#class-class) for more information. Similar to standard HTML, multiple classes can be applied to the div via a whitespace separated list.
+
+**As HTML**
+
+This is just a direct translation to html.
+
+```bbcode
+[div class="foobar" style="color: red;"]content[/div]
+```
+
+```html
+<div class="foobar" style="color: red;">content</div>
+```
 
 See also:
 
@@ -176,6 +236,23 @@ Provides header and sub headers (mapped to h1 and h2 respectively). This is prim
 [h6]header level 6[/h6]
 ```
 
+# Line Break & No Line Break `[br]` `[nobr]`
+
+Line breaks can be manually inserted via the `[br][/br]` tag. The natural line breaks can be ignored by wrapping a section in `[nobr][/nobr]`.
+
+```bbcode
+[nobr]
+Hello world![br][/br]I am on a new line.
+
+But this sentence is not on its own line.
+[/nobr]
+```
+
+```
+Hello world!
+I am on a new line. But this sentence is not on its own line.
+```
+
 # Script `[script]`
 
 - [x] Highlights
@@ -184,7 +261,6 @@ Provides header and sub headers (mapped to h1 and h2 respectively). This is prim
 - [x] Sub Script ⌨️
 - [x] Super Script ⌨️
 - [x] Google Font Library
-- [ ] HTML Comment⌨️
 - [x] Paragraph Indent
 - [x] Bold, Italic, Underline, Strikethrough Ⓜ️
 - [x] Color
@@ -192,7 +268,6 @@ Provides header and sub headers (mapped to h1 and h2 respectively). This is prim
 - [x] Left, Center, Right
 - [x] Spoiler
 - [x] Line Break
-- [x] NOBR/No Line Break
 - [x] Inline Spoiler
 
 Layout & Design
@@ -208,7 +283,6 @@ Layout & Design
 - [x] Background
 - [x] Border
 - [x] Scroll Box
-- [ ] Div Box
 - [x] Anchors
 - [ ] Rows & Columns
 
