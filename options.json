@@ -9,7 +9,12 @@
     "order": [
       "Home.md",
       "BBCode-Tags.md",
-      "BBScript.md"
+      "BBScript:-BBScript-2.md",
+      "BBScript:-BBScript-2:-Variables-&-Logic.md",
+      "BBScript:-BBScript-2:-Strings.md",
+      "BBScript:-BBScript-2:-Math.md",
+      "BBScript:-BBScript-1.md",
+      "BBScript:-BBScript-1:-Variables-&-Logic.md"
     ]
   },
   "separator": ":-",

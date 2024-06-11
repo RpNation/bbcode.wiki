@@ -221,7 +221,7 @@ Returns `"abcd"`
 
 Returns `"a!b!c!d"`
 
-See also [BBScript 2 Strings](/bbscript/bbscript2/strings)
+See also [BBScript 2 Strings](./BBScript:-BBScript-2:-Strings.md)
 
 ---
 
@@ -263,7 +263,7 @@ Will print:
 6
 ```
 
-See also [`group`](bbscript/bbscript2/variables#-group)
+See also [`group`](./BBScript:-BBScript-2:-Variables-&-Logic.md#group)
 
 ---
 

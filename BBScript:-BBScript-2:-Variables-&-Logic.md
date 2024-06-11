@@ -324,7 +324,7 @@ Return
 
 ## `group`
 
-Combines multiple script functions as a single function block. This is often used in [`if`](#if), [`setTimeout`](#setTimeout), [`setInterval`](#setInterval), and [each]().
+Combines multiple script functions as a single function block. This is often used in [`if`](#if), [`setTimeout`](#setTimeout), [`setInterval`](#setInterval), and [each](#each).
 
 ```bbscript
 (group (script1) (script2))
@@ -388,4 +388,4 @@ Will print:
 6
 ```
 
-See also [BBScript 2 Arrays](bbscript/bbscript2/arrays)
+See also [BBScript 2 Arrays](./BBScript:-BBScript-2:-Arrays.md)

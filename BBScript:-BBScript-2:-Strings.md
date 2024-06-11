@@ -29,7 +29,7 @@ arguments <detail>unlimited</detail>
 Return
 : Operation is not done inplace, and will return a string value to the parent.
 
-See also [Math `+` Add](/bbscript/bbscript2/math#-add)
+See also [Math `+` Add](./BBScript:-BBScript-2:-Math.md#-add)
 
 ---
 
