@@ -120,7 +120,7 @@ Return
 
 ---
 
-## `>` Greater Than
+## `ge` Greater Than
 
 Returns true or false if the first argument is loosely greater than to the second argument.
 
