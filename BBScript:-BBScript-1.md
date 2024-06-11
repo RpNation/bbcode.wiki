@@ -40,3 +40,10 @@ set name (getVal csgname)
 set age (getVal csgage)
 set description (getVal csgdescription)
 ```
+
+## Functions
+
+BBScript 1 has functions that can be broadly categorized between the following:
+
+- [Variables & Logic](./BBScript:-BBScript-1:-Variables-&-Logic.md)
+- [DOM Manipulation](./BBScript:-BBScript-1:-DOM-Manipulation.md)
