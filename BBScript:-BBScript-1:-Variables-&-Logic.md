@@ -47,18 +47,15 @@ arguments <detail>unlimited</detail>
 
 ## `inc` Increment
 
-Increment the value of a variable. Operation is done inplace.
+Increment the value of a variable by 1. Operation is done inplace.
 
 ```bbscript
-inc varName increment
+inc varName
 ```
 
 varName
 : The variable to increment the value of. The variable must refer to a number value.
 
-increment
-: Value at which `varName` is incremented.
-: If left empty, the variable will increment by 1.
 
 ---
 
@@ -67,12 +64,134 @@ increment
 Decrement the value of a variable. Operation is done inplace.
 
 ```bbscript
-dec varName decrement
+dec varName
 ```
 
 varName
 : The variable to increment the value of. The variable must refer to a number value.
 
-increment
-: Value at which `varName` is decremented.
-: If left empty, the variable will decrement by 1.
+---
+
+## `if` If
+
+Performs a conditional check and executes the then or else block.
+
+```bbscript
+(if (conditional) (then) (else)
+```
+
+conditional
+: The conditional block to be tested. _Should_ resolve to a boolean, but will use Javascript truthy-falsy values.
+
+(then)
+: Sub-block to execute if conditional is true.
+
+(else)
+: Sub-block to execute if conditional is false.
+
+Return
+: This function can return the value of the then/else block depending on the conditional and will pass the value to the parent. By this way, if statements can be chained inside other functions.
+
+---
+
+## `stop` Stop
+
+Ends the execution of the script.
+
+```bbscript
+stop
+```
+
+---
+
+## `eq` Equal
+
+Returns true or false if the first argument is loosely equal to the second argument.
+
+```bbscript
+eq val1 val2
+```
+
+arguments
+: The two values to compare against each other. Performs loose evaluation, i.e. number `1` is equal to string `"1"`.
+
+Return
+: Returns true or false based on conditional.
+
+---
+
+## `>` Greater Than
+
+Returns true or false if the first argument is loosely greater than to the second argument.
+
+```bbscript
+ge val1 val2
+```
+
+arguments
+: The two values to compare against each other. Performs loose evaluation, i.e. number `2` is greater than string `"1"`.
+
+Return
+: Returns true or false based on conditional.
+
+---
+
+## `geq` Greater Than or Equal to
+
+Returns true or false if the first argument is loosely greater than or equal to the second argument.
+
+```bbscript
+geq val1 val2
+```
+
+arguments
+: The two values to compare against each other. Performs loose evaluation, i.e. number `1` is greater than or equal to string `"1"`.
+
+Return
+: Returns true or false based on conditional.
+
+---
+
+## `le` Less Than
+
+Returns true or false if the first argument is loosely less than to the second argument.
+
+```bbscript
+le val1 val2
+```
+
+arguments
+: The two values to compare against each other. Performs loose evaluation, i.e. number `2` is less than string `"1"`.
+
+Return
+: Returns true or false based on conditional.
+
+---
+
+## `leq` Less Than or Equal to
+
+Returns true or false if the first argument is loosely less than or equal to the second argument.
+
+```bbscript
+leq val1 val2
+```
+
+arguments
+: The two values to compare against each other. Performs loose evaluation, i.e. number `1` is less than or equal to string `"1"`.
+
+Return
+: Returns true or false based on conditional.
+
+---
+
+## `random` Random
+
+Generate a random integer.
+
+```bbscript
+random min max
+```
+
+min : The minimum value. Must resolve to a number.
+
+max : The maximum value. Inclusive. Must resolve to a number.
