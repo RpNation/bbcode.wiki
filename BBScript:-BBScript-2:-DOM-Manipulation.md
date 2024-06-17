@@ -48,6 +48,20 @@ target <detail>optional</detail>
 
 ---
 
+## `scrollIntoView`
+
+Attempt to scroll until the element is within the viewport. See [MDN: scrollIntoView()](https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollIntoView).
+
+```bbscript
+(scrollIntoView target)
+```
+
+target <detail>optional</detail>
+: The target to scroll into view.
+: _Default_ - If not provided, will target the element that triggered the script action.
+
+---
+
 ## `fadeIn`
 
 Fades in the target over an optional amount of time in milliseconds
