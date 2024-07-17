@@ -23,6 +23,7 @@ Table of Contents
 - [Color](#color)
 - [Comment `[comment]`](#comment-comment)
 - [Div `[div]`](#div-div)
+- [Font Awesome Icons `[fa]`](#font-awesome-icons-fa)
 - [Headers & Sub-Headers `[h]` `[sh]`](#headers--sub-headers-h-sh)
 - [Line Break & No Line Break `[br]` `[nobr]`](#line-break--no-line-break-br-nobr)
 - [Script `[script]`](#script-script)
@@ -219,6 +220,27 @@ See also:
 
 - [Class `[class]`](#class-class)
 - [Script `[script]`](#script-script)
+
+# Font Awesome Icons `[fa]`
+
+Provides the usage of Font Awesome icons in posts. See [Font Awesome](https://fontawesome.com/).
+
+```bbcode
+[fa]fa-solid fa-pen[/fa]
+[fa style="style" fa-transform="power transforms"]fa-solid fa-pen[/fa]
+[fa primary-color="" secondary-color="" primary-opacity="" secondary-opacity="" rotate-angle=""]fa-duotone fa-icon[/fa]
+```
+
+**Options**
+
+- `content` - standard FA icon names.
+- `style` - Custom CSS styling to be applied. If needed, CSS properties can be applied here. See [FA Style Cheatsheet](https://docs.fontawesome.com/web/style/style-cheatsheet)
+- `fa-transform` - Enables the usage of the FA Power Transforms. See [FA Power Transforms](https://docs.fontawesome.com/web/style/power-transform).
+- `primary-color` - Applies the given color for Duotone icons
+- `secondary-color` - Applies the given color for Duotone icons
+- `primary-opacity` - Applies the given opacity to the primary color for Duotone icons
+- `seconary-opacity` - Applies the given opacity to the secondary color for Duotone icons
+- `rotate-angle` - Applies a custom rotation to the icon
 
 # Headers & Sub-Headers `[h]` `[sh]`
 
