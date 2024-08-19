@@ -77,7 +77,7 @@ single option with `|` splits are provided for legacy code.
 - `left` - align the title to the left of the slide
 - `right` - align the title to the right of the slide
 - `center` - align the title to the center of the slide
-- `style` - add custom CSS to the title slide
+- `style` - add custom CSS to the title slide. **Not supported for `|` options**
 
 Single option with `|` splits are provided for legacy code. Only works with `{slide}` syntax.
 
