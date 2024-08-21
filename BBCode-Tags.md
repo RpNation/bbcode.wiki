@@ -51,15 +51,16 @@ Provides collapsable accordions with customizable text.
 
 ```bbcode
 [accordion]
-[accordion bright bcenter bleft fright fleft width="#%"]
+[accordion align="alignment" width="#%"]
 [accordion=bright|bcenter|bleft|fright|fleft|##%]
 ```
 
-- `bright` - align the accordion to the right
-- `bcenter` - align the accordion to the center
-- `bleft` - align the accordion to the left
-- `fright` - float the accordion left
-- `fleft` - float the accordion right
+- alignment options
+  - `bright` - align the accordion to the right
+  - `bcenter` - align the accordion to the center
+  - `bleft` - align the accordion to the left
+  - `fright` - float the accordion left
+  - `fleft` - float the accordion right
 - `width` - size the width of the accordion. Accepts either `%` percentages or `px` pixels.
 
 single option with `|` splits are provided for legacy code.
